@@ -192,6 +192,8 @@ Running a crew? Update the lead first; members follow on their own. Details:
 
 - **A Codex message left in a box Collie cannot read no longer blocks the bot.** When the screen shows nothing but Collie's own unsent text at its end, Collie submits it, and a retry of the same message only presses the submit key. A different message is refused as a draft rather than as an unreadable screen, and dialogs or text you typed yourself still get no keys.
 
+- **Koperca starts in Spanish without flashing English labels.** Papelera and its controls use Spanish on first open, while an explicit language choice, including English, stays selected after reloading.
+
 ## [1.31.0] - 2026-11-24
 
 ### Added

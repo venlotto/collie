@@ -23,6 +23,7 @@ const EXTRA_PLURAL_LOCALES = new Set(["ru"]);
 beforeEach(() => {
   localStorage.clear();
   __resetLocale();
+  setLocale("en");
 });
 
 describe("isLocale", () => {
@@ -173,16 +174,16 @@ describe("the loading gap", () => {
     });
     const before = getLocaleSnapshot();
 
-    setLocale("es");
+    setLocale("de");
     const afterChoice = getLocaleSnapshot();
-    await whenLocaleReady("es");
+    await whenLocaleReady("de");
     const afterLoad = getLocaleSnapshot();
     unsubscribe();
 
     expect(ticks).toBe(2); // the choice, then the arrival
     expect(afterChoice.revision).toBeGreaterThan(before.revision);
     expect(afterLoad.revision).toBeGreaterThan(afterChoice.revision);
-    expect(t("settings.language.title")).toBe("Idioma");
+    expect(t("settings.language.title")).toBe("Sprache");
   });
 
   it("keeps the snapshot referentially stable between changes", () => {
@@ -191,6 +192,23 @@ describe("the loading gap", () => {
 });
 
 describe("persistence", () => {
+  it("opens in Spanish immediately without a saved choice, including Trash and its controls", () => {
+    localStorage.clear();
+    __resetLocale();
+    expect(getLocaleSnapshot().locale).toBe("es");
+    expect(document.documentElement.lang).toBe("es");
+    expect(t("bot.list.trash")).toBe("Papelera");
+    expect(t("bot.selection.trashConfirm")).toBe("Enviar a Papelera");
+    expect(t("settings.language.title")).toBe("Idioma");
+  });
+
+  it("a saved Spanish choice needs no dictionary request after reload", () => {
+    setLocale("es");
+    __resetLocale();
+    expect(t("bot.list.trash")).toBe("Papelera");
+    expect(t("bot.trash.remaining", { minutes: 15 })).toBe("Se elimina en 15 min");
+  });
+
   it("round-trips the pin through localStorage", () => {
     setLocale("ko");
     expect(localStorage.getItem("collie:locale:v1")).toBe("ko");
@@ -198,17 +216,18 @@ describe("persistence", () => {
     expect(getLocaleSnapshot().locale).toBe("ko");
   });
 
-  it("removes the key for English rather than storing a sentinel", () => {
+  it("persists an explicit English choice across reloads", () => {
     setLocale("ko");
     setLocale("en");
-    expect(localStorage.getItem("collie:locale:v1")).toBeNull();
+    expect(localStorage.getItem("collie:locale:v1")).toBe("en");
+    __resetLocale();
     expect(getLocaleSnapshot().locale).toBe("en");
   });
 
   it("ignores a stored value that is not a locale", () => {
     localStorage.setItem("collie:locale:v1", "klingon");
     __resetLocale();
-    expect(getLocaleSnapshot().locale).toBe("en");
+    expect(getLocaleSnapshot().locale).toBe("es");
   });
 
   it("survives a localStorage that throws", () => {

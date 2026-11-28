@@ -6,8 +6,10 @@
 
 export type Locale = "en" | "de" | "es" | "ko" | "ja" | "zh" | "zh-TW" | "ru" | "it" | "fr" | "pt" | "tr";
 
-/** What Collie falls back to: the source-of-truth dictionary, always present in the main chunk. */
-export const DEFAULT_LOCALE = "en" satisfies Locale;
+/** Koperca opens in Spanish unless the operator has chosen another language. */
+export const DEFAULT_LOCALE = "es" satisfies Locale;
+/** English remains the source dictionary and fallback for other, lazily loaded languages. */
+export const SOURCE_LOCALE = "en" satisfies Locale;
 
 export interface LocaleOption {
   readonly code: Locale;

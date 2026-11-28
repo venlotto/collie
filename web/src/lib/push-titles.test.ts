@@ -23,6 +23,7 @@ import { pushTitleTemplates } from "@/lib/push-titles";
 beforeEach(() => {
   localStorage.clear();
   __resetLocale();
+  setLocale("en");
 });
 
 /** The `{slot}` names in a template, sorted. */

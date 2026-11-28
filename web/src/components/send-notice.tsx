@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Notice, NOTICE_ACTION } from "@/components/ui/notice";
 import { capSentence, noteKey, type NextStep, type SendNote, type SendReading, type SendReply, type StepButton } from "@/lib/send-protocol";
 import { shortHash, type Surface } from "@/lib/surface/surface";
-import { getLocaleSnapshot, t as translate, tn, DEFAULT_LOCALE, type MessageKey } from "@/lib/i18n";
+import { getLocaleSnapshot, t as translate, tn, SOURCE_LOCALE, type MessageKey } from "@/lib/i18n";
 import type { ClearReason, ClearReceipt } from "@/lib/surface/clear";
 import type { StopReason, StopReceipt } from "@/lib/surface/stop";
 
@@ -208,7 +208,7 @@ export function RefusalActions({ step, wait, onCard, onScreen, onKeys }: Refusal
  */
 export function readingDetail(reading: Pick<SendReading, "detail" | "detailKey">): string | null {
   if (reading.detail === null || reading.detail === "") return null;
-  if (getLocaleSnapshot().locale === DEFAULT_LOCALE) return reading.detail;
+  if (getLocaleSnapshot().locale === SOURCE_LOCALE) return reading.detail;
   return reading.detailKey === undefined || reading.detailKey === null ? null : translate(reading.detailKey);
 }
 
