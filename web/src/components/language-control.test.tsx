@@ -17,10 +17,10 @@ beforeEach(() => {
 });
 
 describe("LanguageControl", () => {
-  it("renders every locale's native name, with English selected by default", () => {
+  it("renders every locale's native name, with Spanish selected by default", () => {
     render(<LanguageControl />);
 
-    const select = screen.getByRole("combobox", { name: "Language" });
+    const select = screen.getByRole("combobox", { name: "Idioma" });
     const options = within(select).getAllByRole("option");
     expect(options.map((o) => o.textContent)).toEqual([
       "English",
@@ -36,14 +36,14 @@ describe("LanguageControl", () => {
       "Português",
       "Türkçe",
     ]);
-    expect(select).toHaveValue("en");
+    expect(select).toHaveValue("es");
   });
 
   it("selects a language, persists it, and keeps it selected going forward", async () => {
     const user = userEvent.setup();
     render(<LanguageControl />);
 
-    const select = screen.getByRole("combobox", { name: "Language" });
+    const select = screen.getByRole("combobox", { name: "Idioma" });
     await user.selectOptions(select, "de");
 
     expect(select).toHaveValue("de");
@@ -52,10 +52,10 @@ describe("LanguageControl", () => {
 
   it("translates its own title once the chosen bundle lands", async () => {
     render(<LanguageControl />);
-    expect(screen.getByText("Language")).toBeInTheDocument();
+    expect(screen.getByText("Idioma")).toBeInTheDocument();
 
     const user = userEvent.setup();
-    await user.selectOptions(screen.getByRole("combobox", { name: "Language" }), "de");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Idioma" }), "de");
     await whenLocaleReady("de");
 
     expect(await screen.findByText("Sprache")).toBeInTheDocument();
@@ -65,7 +65,7 @@ describe("LanguageControl", () => {
     const user = userEvent.setup();
     render(<LanguageControl />);
 
-    await user.selectOptions(screen.getByRole("combobox", { name: "Language" }), "zh-TW");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Idioma" }), "zh-TW");
     await whenLocaleReady("zh-TW");
 
     expect(await screen.findByText("語言")).toBeInTheDocument();

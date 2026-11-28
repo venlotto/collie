@@ -3,6 +3,7 @@ import { afterEach, beforeEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 
 import { server } from "./msw";
+import { setLocale } from "@/lib/i18n";
 import { __resetConnectionHealth } from "@/lib/connection-health";
 import { __resetPairing } from "@/lib/pairing";
 import { __resetDraftPrune } from "@/lib/drafts";
@@ -43,6 +44,8 @@ beforeEach(() => {
   } catch {
     // ignore
   }
+  // Component fixtures choose English explicitly instead of relying on the install default.
+  setLocale("en");
   __resetDraftPrune();
   // The pins store keeps its list in module scope (lib/pins.ts), which the storage clear above
   // cannot reach: one case's pin would otherwise lead the next case's dashboard.

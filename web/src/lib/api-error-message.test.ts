@@ -12,6 +12,7 @@ import { __resetLocale, setLocale, whenLocaleReady } from "./i18n";
 beforeEach(() => {
   localStorage.clear();
   __resetLocale();
+  setLocale("en");
 });
 
 describe("describeApiError", () => {
